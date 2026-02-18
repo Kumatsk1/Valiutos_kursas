@@ -32,8 +32,46 @@ int main() {
 
     cout << "Pasirinkite valiuta (GBP, USD, INR): ";
     cin >> valiuta;
+    
+  if (pasirinkimas == 1) {
+        if (valiuta == "GBP")
+            cout << "GBP kursas: " << GBP_Bendras << endl;
+        else if (valiuta == "USD")
+            cout << "USD kursas: " << USD_Bendras << endl;
+        else if (valiuta == "INR")
+            cout << "INR kursas: " << INR_Bendras << endl;
+        else
+            cout << "Neteisinga valiuta!\n";
+    }
+    else if (pasirinkimas == 2) {
+        cout << "Iveskite suma EUR: ";
+        cin >> suma;
 
+        if (valiuta == "GBP")
+            cout << "Gausite: " << suma * GBP_Pirkti << " GBP\n";
+        else if (valiuta == "USD")
+            cout << "Gausite: " << suma * USD_Pirkti << " USD\n";
+        else if (valiuta == "INR")
+            cout << "Gausite: " << suma * INR_Pirkti << " INR\n";
+        else
+            cout << "Neteisinga valiuta!\n";
+    }
+    else if (pasirinkimas == 3) {
+        cout << "Iveskite suma valiuta: ";
+        cin >> suma;
 
+        if (valiuta == "GBP")
+            cout << "Gausite: " << suma / GBP_Parduoti << " EUR\n";
+        else if (valiuta == "USD")
+            cout << "Gausite: " << suma / USD_Parduoti << " EUR\n";
+        else if (valiuta == "INR")
+            cout << "Gausite: " << suma / INR_Parduoti << " EUR\n";
+        else
+            cout << "Neteisinga valiuta!\n";
+    }
+    else {
+        cout << "Neteisingas pasirinkimas!\n";
+    }
 
     return 0;
 }
