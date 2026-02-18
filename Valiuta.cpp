@@ -23,6 +23,17 @@ int main() {
     string valiuta;
     double suma;
 
+    cout << "--- Valiutos keitykla ---\n";
+    cout << "1 - Palyginti kursa\n";
+    cout << "2 - Pirkti valiuta\n";
+    cout << "3 - Parduoti valiuta\n";
+    cout << "Pasirinkite veiksma: ";
+    cin >> pasirinkimas;
+
+    cout << "Pasirinkite valiuta (GBP, USD, INR): ";
+    cin >> valiuta;
+
+
 
     return 0;
 }
