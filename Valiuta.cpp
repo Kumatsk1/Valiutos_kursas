@@ -6,7 +6,7 @@ using namespace std;
 
 int main() {
     cout << fixed << setprecision(2);
-    
+
     const double GBP_Bendras = 0.8729;
     const double GBP_Pirkti = 0.8600;
     const double GBP_Parduoti = 0.9220;
@@ -22,18 +22,19 @@ int main() {
     int pasirinkimas;
     string valiuta;
     double suma;
-
+    while (true) {
     cout << "--- Valiutos keitykla ---\n";
     cout << "1 - Palyginti kursa\n";
     cout << "2 - Pirkti valiuta\n";
     cout << "3 - Parduoti valiuta\n";
+    cout << "4 - Iseiti is programos\n";
     cout << "Pasirinkite veiksma: ";
     cin >> pasirinkimas;
 
-    cout << "Pasirinkite valiuta (GBP, USD, INR): ";
-    cin >> valiuta;
-    
+
   if (pasirinkimas == 1) {
+        cout << "Pasirinkite valiuta (GBP, USD, INR): ";
+        cin >> valiuta;
         if (valiuta == "GBP")
             cout << "GBP kursas: " << GBP_Bendras << endl;
         else if (valiuta == "USD")
@@ -42,8 +43,11 @@ int main() {
             cout << "INR kursas: " << INR_Bendras << endl;
         else
             cout << "Neteisinga valiuta!\n";
+            continue;
     }
     else if (pasirinkimas == 2) {
+        cout << "Pasirinkite valiuta (GBP, USD, INR): ";
+        cin >> valiuta;
         cout << "Iveskite suma EUR: ";
         cin >> suma;
 
@@ -55,8 +59,11 @@ int main() {
             cout << "Gausite: " << suma * INR_Pirkti << " INR\n";
         else
             cout << "Neteisinga valiuta!\n";
+            continue;
     }
     else if (pasirinkimas == 3) {
+        cout << "Pasirinkite valiuta (GBP, USD, INR): ";
+        cin >> valiuta;
         cout << "Iveskite suma valiuta: ";
         cin >> suma;
 
@@ -68,10 +75,13 @@ int main() {
             cout << "Gausite: " << suma / INR_Parduoti << " EUR\n";
         else
             cout << "Neteisinga valiuta!\n";
-    }
-    else {
-        cout << "Neteisingas pasirinkimas!\n";
+            continue;
     }
 
+    else{
+        break;
+    }
+
+    }
     return 0;
 }
